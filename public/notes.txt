@@ -1,0 +1,45 @@
+لو الداتا هتكبر فعلاً
+لازم تعملي Index على عمود name
+
+في migration جديد:
+
+php artisan make:migration add_index_to_courses_name
+
+جواه:
+
+Schema::table('courses', function (Blueprint $table) {
+    $table->index('name');
+});
+
+
+
+
+
+عندك جدول فيه 50,000 كورس.
+
+❌ من غير Index
+
+لما تعملي:
+
+WHERE name LIKE '%laravel%'
+
+الداتابيز تعمل إيه؟
+
+تمشي صف صف صف صف
+وتقارن الكلمة مع كل سجل
+
+
+
+طب الـ Index بيعمل إيه؟
+
+الـ Index زي الفهرس بتاع الكتاب.
+
+بدل ما تفتحي الكتاب كله
+تروحي على الفهرس
+تلاقي "Laravel"
+يقولك موجود في صفحة 120، 340، 900
+
+فـ تروحي مباشرة للأماكن دي.
+
+الداتابيز نفس الفكرة.
+
