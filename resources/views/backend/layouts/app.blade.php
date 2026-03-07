@@ -111,9 +111,11 @@
 
 
     <script>
+
+        // Alpine.js
         function search() {
             return {
-                query: '',
+                query: '',  // النص اللي المستخدم بيكتبه في البحث
                 courses: [],
                 students: [],
                 loading: false,
@@ -137,7 +139,7 @@
                     this.loading = true;
                     this.open = true;
 
-                    fetch(`{{ route('search') }}?search=${encodeURIComponent(this.query)}`)
+                    fetch(`{{ route('search') }}?search=${encodeURIComponent(this.query)}`)  //النص اللي المستخدم بيكتبه في البحث
                         .then(res => res.json())
                         .then(data => {
                             this.courses = data.courses;
